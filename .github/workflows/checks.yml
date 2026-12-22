@@ -1,0 +1,48 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Lint, types, tests and build
+    timeout-minutes: 10
+    # Pinned: ubuntu-latest is 26.04, where Playwright may not install Chromium.
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      # The version comes from app/package.json#packageManager.
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: app/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      # The prepare script also generates styled-system.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm type-check
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+      # A server module imported at the top level of client code ends up in the
+      # browser bundle, and fails only when that page runs.
+      - name: No server code in the client bundle
+        run: "! grep -rlE 'SUPER_USER_EMAIL|STRIPE_SECRET_KEY|node:fs' .output/public"
