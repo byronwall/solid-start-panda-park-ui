@@ -77,6 +77,7 @@ const DISPLAY_AND_CONTENT_KEYS = new Set([
   "iconButton",
   "kbd",
   "markdownRenderer",
+  "rowList",
   "table",
   "text",
 ]);

@@ -38,6 +38,9 @@ Repository-level guidance for contributors and coding agents.
 - Never pass computed floating-point or percentage geometry through Panda helper props such as `width`, `height`, `left`, `top`, `transform`, or grid/pattern props. Use inline `style` for runtime chart/layout geometry so values like `37.42%` are applied directly instead of relying on generated classes.
 - The theme is system, light or dark (`app/src/lib/app/theme-mode.ts`). A script in `entry-server.tsx` sets `.dark` on `<html>` before the first paint. Use tokens that exist in both modes, and check both.
 - `<html data-app-hydrated>` appears after hydration settles. Browser tests wait for it before they click.
+- Colors for a state come from the role tokens in `app/src/ui/preset.ts` (`bg.hover`, `bg.selected`, `fg.danger`), not from a palette step.
+- Lists with columns use `RowList`. The list owns the columns; a row never sets its own.
+- Spread `noAutofill` on inputs that are not for sign-in or identity.
 - Prefer explicit labels for form inputs; avoid placeholder-only labeling unless tightly constrained.
 - Record ordinary completed work under `CHANGELOG.md#Unreleased`. Create a full `docs/*work-summary.md` only when the user explicitly requests a retrospective or work summary.
 
@@ -287,6 +290,7 @@ Each component file under `app/src/components/ui/*` also includes a colocated re
 - `Accordion` (`./accordion`): Composes `Root -> Item -> ItemTrigger -> ItemContent`.
 - `Alert` (`./alert`): Composes status block with title/description/actions.
 - `Avatar` (`./avatar`): Composes image/fallback slots.
+- `RowList` (`./row-list`): Composes `RowList -> RowListGroup -> RowListRow`, with columns in the `class` of `RowList`.
 - `Badge` (`./badge`): Uses recipe variants for status tags.
 - `Button` (`./button`): Primary/secondary action wrapper.
 - `Card` (`./card`): Composes optional header/body/footer sections.
