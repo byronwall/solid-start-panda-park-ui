@@ -55,7 +55,6 @@ export default function HomeRoute() {
             </VStack>
 
             <HStack gap="3" flexWrap="wrap">
-              <ThemeToggle />
               <Button
                 variant="solid"
                 size="lg"
@@ -64,6 +63,7 @@ export default function HomeRoute() {
                 Open Internal Component Explorer
                 <ArrowRight />
               </Button>
+              <ThemeToggle />
             </HStack>
           </VStack>
 
