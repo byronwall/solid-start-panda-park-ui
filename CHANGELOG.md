@@ -9,6 +9,8 @@ This file records user-visible changes, important development workflow changes, 
 - The app runs on SolidStart 2, Vite 8 and Nitro 3 instead of vinxi. It needs Node 24. `app.config.ts` is now `vite.config.ts`.
 - Request logging works. Before, no config registered `src/middleware.ts`, so it never ran.
 - Client server-function calls go to `/_server`. SolidStart 1 sent them to `//_server`, another host, when the app was at the root. `normalizeActionUrl` is gone.
+- GitHub Actions runs types, lint, tests and the build on each pull request, and fails if server code reaches the client bundle.
+- `pnpm type-check` uses TypeScript 7.
 - The static prerender of the component explorer is gone. The workflow that used it was already removed.
 - Development tooling now coordinates around one shared hot-reloading server and provides a direct verification launcher when pnpm cannot start repository scripts.
   - Problem: duplicate wrappers can hot-reload the same checkout and mutate the same development state.
