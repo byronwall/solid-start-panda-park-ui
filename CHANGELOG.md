@@ -21,6 +21,7 @@ This file records user-visible changes, important development workflow changes, 
 - A browser smoke test, `pnpm test:e2e`. It opens every page of the production build in light and dark mode and fails on any error. CI runs it.
 - A lint rule for resource reads outside `<Suspense>`, which unmount the page on each refetch.
 
+- Provisional: `Button`, `IconButton`, `Text` and `Row` in `app/src/ui/`. They take a fixed list of props and no style props. The explorer shows them under "Own Parts".
 - Tokens named by role in `app/src/ui/preset.ts`: `bg.hover`, `bg.selected`, `fg.danger`, `border.emphasized` and others.
 - `RowList`, whose rows share one set of columns, and `noAutofill`, which keeps password managers out of ordinary inputs.
 

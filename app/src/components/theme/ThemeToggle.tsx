@@ -1,6 +1,6 @@
 import { Monitor, Moon, Sun } from "lucide-solid";
 import { Match, Switch, onMount } from "solid-js";
-import { IconButton, Tooltip } from "~/components/ui";
+import { IconButton } from "~/ui";
 import {
   cycleThemePreference,
   syncThemePreference,
@@ -13,22 +13,15 @@ export const ThemeToggle = () => {
   const label = () => `Theme: ${themePreference()}`;
 
   return (
-    <Tooltip content={label()}>
-      <IconButton
-        variant="plain"
-        size="sm"
-        aria-label={label()}
-        onClick={cycleThemePreference}
-      >
-        <Switch fallback={<Monitor />}>
-          <Match when={themePreference() === "light"}>
-            <Sun />
-          </Match>
-          <Match when={themePreference() === "dark"}>
-            <Moon />
-          </Match>
-        </Switch>
-      </IconButton>
-    </Tooltip>
+    <IconButton label={label()} onClick={cycleThemePreference}>
+      <Switch fallback={<Monitor size={16} />}>
+        <Match when={themePreference() === "light"}>
+          <Sun size={16} />
+        </Match>
+        <Match when={themePreference() === "dark"}>
+          <Moon size={16} />
+        </Match>
+      </Switch>
+    </IconButton>
   );
 };

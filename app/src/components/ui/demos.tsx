@@ -46,6 +46,7 @@ import { ToastDemo } from "./toast";
 import { ToggleGroupDemo } from "./toggle-group";
 import { TooltipDemo } from "./tooltip";
 
+import { OwnPartsDemo } from "~/ui/demo";
 import type { Component } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
@@ -83,6 +84,7 @@ export const DEMO_COMPONENTS: Partial<
   kbd: KbdDemo,
   link: LinkDemo,
   menu: MenuDemo,
+  ownParts: OwnPartsDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,
   rowList: RowListDemo,

@@ -3,7 +3,7 @@ import { For, createMemo } from "solid-js";
 import { css } from "styled-system/css";
 import { Box, HStack, VStack } from "styled-system/jsx";
 import { ThemeToggle } from "~/components/theme/ThemeToggle";
-import { Button } from "~/components/ui";
+import { Button } from "~/ui";
 import {
   compsExplorerPath,
   DESIGN_SYSTEM_COLORS_KEY,
@@ -77,6 +77,7 @@ const DISPLAY_AND_CONTENT_KEYS = new Set([
   "iconButton",
   "kbd",
   "markdownRenderer",
+  "ownParts",
   "rowList",
   "table",
   "text",
@@ -180,14 +181,11 @@ export const CompsExplorerSidebar = (props: CompsExplorerSidebarProps) => {
     >
       <VStack alignItems="stretch" gap="2">
         <HStack gap="1">
-          <Button
-            variant="outline"
-            size="sm"
-            flex="1"
-            onClick={() => navigate("/")}
-          >
-            Back Home
-          </Button>
+          <Box flex="1">
+            <Button fill onClick={() => navigate("/")}>
+              Back Home
+            </Button>
+          </Box>
           <ThemeToggle />
         </HStack>
 

@@ -47,6 +47,7 @@ export const DOCS_ONLY_COMPONENT_LINKS: ExplorerComponentLink[] = [
   { key: ICON_BUTTON_COMPONENT_KEY, label: "Icon Button" },
   { key: MARKDOWN_RENDERER_COMPONENT_KEY, label: "Markdown Renderer" },
   { key: "rowList", label: "Row List" },
+  { key: "ownParts", label: "Own Parts (new)" },
 ];
 
 export const friendlyName = (value: string) =>
