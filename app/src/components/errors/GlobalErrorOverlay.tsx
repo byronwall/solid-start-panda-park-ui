@@ -94,7 +94,7 @@ export function GlobalErrorOverlay(props: GlobalErrorOverlayProps) {
 
   return (
     <Show when={isOpen()}>
-      <Box position="fixed" inset="0" zIndex="tooltip" bg="bg.canvas/80">
+      <Box position="fixed" inset="0" zIndex="tooltip" bg="bg.default/80">
         <Flex h="full" w="full" align="center" justify="center" p="4">
           <Box
             w="full"
@@ -105,6 +105,8 @@ export function GlobalErrorOverlay(props: GlobalErrorOverlayProps) {
             borderRadius="l3"
             boxShadow="lg"
             p="5"
+            role="alertdialog"
+            aria-label={props.title}
           >
             <Stack gap="4">
               <Stack gap="2">

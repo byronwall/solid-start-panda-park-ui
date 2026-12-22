@@ -7,7 +7,17 @@ This file records user-visible changes, important development workflow changes, 
 ### Fixed
 
 - A production build keeps the sign-in link out of the `/api/auth/request-magic-link` response. The link is in the server log.
+- An unknown address returns a 404 page. Before, it returned 200 and a blank page.
+- `<Button loading>` shows a spinner. Before, the label disappeared and nothing replaced it.
+- The home page and the error overlay have a background. They used a `canvas` token that does not exist.
+- A failed chunk load or a ResizeObserver loop notice no longer opens the error overlay.
 - The sign-in redirect refuses paths that a browser reads as another site, and a cookie that is not URI-encoded no longer breaks every request.
+
+### Added
+
+- Dark mode: system, light or dark, with a toggle on the home page and in the component explorer. The dark tokens were there, but nothing turned them on.
+- A default page title and a `data-app-hydrated` marker for browser tests.
+- A lint rule for resource reads outside `<Suspense>`, which unmount the page on each refetch.
 
 ### Changed
 

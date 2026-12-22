@@ -8,9 +8,14 @@ export const globalCss = {
     },
     html: {
       colorPalette: "gray",
+      colorScheme: "light",
+    },
+    // THEME_BOOT_SCRIPT sets .dark. This turns native controls and scrollbars dark.
+    "html.dark": {
+      colorScheme: "dark",
     },
     body: {
-      background: "canvas",
+      background: "bg.default",
       color: "fg.default",
     },
   },

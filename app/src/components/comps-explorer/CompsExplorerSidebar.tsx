@@ -2,6 +2,7 @@ import { A, useNavigate } from "@solidjs/router";
 import { For, createMemo } from "solid-js";
 import { css } from "styled-system/css";
 import { Box, HStack, VStack } from "styled-system/jsx";
+import { ThemeToggle } from "~/components/theme/ThemeToggle";
 import { Button } from "~/components/ui";
 import {
   compsExplorerPath,
@@ -193,14 +194,17 @@ export const CompsExplorerSidebar = (props: CompsExplorerSidebarProps) => {
       zIndex="10"
     >
       <VStack alignItems="stretch" gap="2">
-        <Button
-          variant="outline"
-          size="sm"
-          width="full"
-          onClick={() => navigate("/")}
-        >
-          Back Home
-        </Button>
+        <HStack gap="1">
+          <Button
+            variant="outline"
+            size="sm"
+            flex="1"
+            onClick={() => navigate("/")}
+          >
+            Back Home
+          </Button>
+          <ThemeToggle />
+        </HStack>
 
         <VStack alignItems="stretch" gap="1.5">
           <Box textStyle="2xs" color="fg.muted" fontWeight="semibold">

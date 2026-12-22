@@ -22,8 +22,7 @@ Repository-level guidance for contributors and coding agents.
 - Middleware runs only because `solidStart({ middleware })` in `app/vite.config.ts` names it.
 - Set `BASE_PATH` at build time to serve the app under a subpath. SolidStart uses it for pages, assets and `/_server` calls; do not normalize action URLs by hand.
 - Prefer SolidStart data APIs (`query` + `createResource` for reads, server actions for writes).
-- For `createResource`, prefer reading `resource.latest` by default to avoid transient empty/loading blips during revalidation.
-- Use `resource()` directly only when you intentionally want a pending/loading transition in the UI.
+- Read `resource.latest` outside `<Suspense>`. Call `resource()` only inside a `<Suspense>` child, where the fallback is wanted. The `local/resource-read-latest` lint rule checks this for resources declared in the same file.
 - Prefer `createStore` for related Solid UI state that is reset, saved, validated, or updated together; reserve `createSignal` for isolated scalar values.
 - Prefer feature-scoped context/providers when state or actions are needed by siblings, repeated items, or descendants beyond two to three component levels; avoid pushing large state/action prop bundles through TSX trees.
 - For app navigation, prefer Solid Router navigation (`useNavigate`, `<A>`, router-aware `Link`) with root-relative route paths (for example `"/"` and `"/comps"`); avoid raw anchor navigation that can bypass configured router base paths.
@@ -36,6 +35,8 @@ Repository-level guidance for contributors and coding agents.
 - For `styled-system`/Panda helper props (`jsx` patterns, `css`, recipe props), use static literal values only.
 - Avoid dynamic prop-driven class/value generation in TSX for helper props; map to static variants or use explicit inline `style` for truly runtime-dynamic values.
 - Never pass computed floating-point or percentage geometry through Panda helper props such as `width`, `height`, `left`, `top`, `transform`, or grid/pattern props. Use inline `style` for runtime chart/layout geometry so values like `37.42%` are applied directly instead of relying on generated classes.
+- The theme is system, light or dark (`app/src/lib/app/theme-mode.ts`). A script in `entry-server.tsx` sets `.dark` on `<html>` before the first paint. Use tokens that exist in both modes, and check both.
+- `<html data-app-hydrated>` appears after hydration settles. Browser tests wait for it before they click.
 - Prefer explicit labels for form inputs; avoid placeholder-only labeling unless tightly constrained.
 - Record ordinary completed work under `CHANGELOG.md#Unreleased`. Create a full `docs/*work-summary.md` only when the user explicitly requests a retrospective or work summary.
 
