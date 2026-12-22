@@ -17,6 +17,7 @@ This file records user-visible changes, important development workflow changes, 
 
 - Dark mode: system, light or dark, with a toggle on the home page and in the component explorer. The dark tokens were there, but nothing turned them on.
 - A default page title and a `data-app-hydrated` marker for browser tests.
+- A browser smoke test, `pnpm test:e2e`. It opens every page of the production build in light and dark mode and fails on any error. CI runs it.
 - A lint rule for resource reads outside `<Suspense>`, which unmount the page on each refetch.
 
 ### Changed

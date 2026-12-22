@@ -8,6 +8,7 @@ const __dirname = dirname(__filename);
 export default defineConfig({
   test: {
     environment: "node",
+    include: ["{src,scripts}/**/*.test.{ts,tsx,mjs}"],
   },
   resolve: {
     alias: {
