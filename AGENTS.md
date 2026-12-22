@@ -9,6 +9,7 @@ Repository-level guidance for contributors and coding agents.
 - Use `pnpm` for package/scripts commands; use `pnpm dlx` for one-off CLIs.
 - pnpm 11 project settings live in `app/pnpm-workspace.yaml`. Keep patched dependency mappings and reviewed dependency build-script approvals there, not under `app/package.json#pnpm`.
 - Dependency installs are user-run by default: ask the user to run `pnpm i` (and any required install/update command) locally when dependencies change.
+- `pnpm test:e2e` needs Chromium once: `pnpm exec playwright install chromium`.
 - Do not rely on sandboxed installs for verification; sandbox networking/store behavior is unreliable in this environment.
 - The dev server does not work reliably inside the sandbox. When starting it, always request escalation and run `pnpm -C app dev` outside the sandbox first instead of trying a sandboxed run and waiting for it to fail.
 - Reuse the one running server advertised by repo-root `live-server-details.json`. Never start a second server for the same checkout: all wrappers would hot-reload the same files and may mutate the same development data. The wrapper refuses duplicate starts and clears its advertised URL when it exits.
@@ -61,6 +62,7 @@ Run from `app/` (or use `pnpm -C app <cmd>`):
 - `pnpm test`
 - `pnpm verify`
 - `pnpm build`
+- `pnpm test:e2e` (browser smoke test of the production build; run `pnpm build` first)
 
 ## Development Workflow
 

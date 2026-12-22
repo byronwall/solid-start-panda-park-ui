@@ -46,3 +46,11 @@ jobs:
       # browser bundle, and fails only when that page runs.
       - name: No server code in the client bundle
         run: "! grep -rlE 'SUPER_USER_EMAIL|STRIPE_SECRET_KEY|node:fs' .output/public"
+
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright
+          path: tmp/playwright
