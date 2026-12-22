@@ -4,6 +4,11 @@ This file records user-visible changes, important development workflow changes, 
 
 ## Unreleased
 
+### Fixed
+
+- A production build keeps the sign-in link out of the `/api/auth/request-magic-link` response. The link is in the server log.
+- The sign-in redirect refuses paths that a browser reads as another site, and a cookie that is not URI-encoded no longer breaks every request.
+
 ### Changed
 
 - The app runs on SolidStart 2, Vite 8 and Nitro 3 instead of vinxi. It needs Node 24. `app.config.ts` is now `vite.config.ts`.
