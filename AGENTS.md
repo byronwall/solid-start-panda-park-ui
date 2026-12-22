@@ -18,6 +18,9 @@ Repository-level guidance for contributors and coding agents.
 - Before substantially extending a source file above roughly 325–350 effective lines, identify a responsibility boundary and extract first. Do not wait for the 400-line lint warning.
 - Keep Playwright usability evaluation reports, run logs, screenshots, and similar generated artifacts under repo-root `tmp/evals/`; it is git-ignored so eval images and reports do not get committed.
 - AI SDK/OpenAI setup lives in `app/.env.example`. Provide `OPENAI_API_KEY`; prefer `OPENAI_MODEL=gpt-5-mini` for default work and `OPENAI_HEAVY_MODEL=gpt-5.4` for heavier tasks.
+- The app runs on SolidStart 2, Vite 8 and Nitro 3 (`app/vite.config.ts`). Import request helpers from `@solidjs/start/http` and `nitro`. Server-function ids are hashes, so never hard-code one: read it from the function's `.url`.
+- Middleware runs only because `solidStart({ middleware })` in `app/vite.config.ts` names it.
+- Set `BASE_PATH` at build time to serve the app under a subpath. SolidStart uses it for pages, assets and `/_server` calls; do not normalize action URLs by hand.
 - Prefer SolidStart data APIs (`query` + `createResource` for reads, server actions for writes).
 - For `createResource`, prefer reading `resource.latest` by default to avoid transient empty/loading blips during revalidation.
 - Use `resource()` directly only when you intentionally want a pending/loading transition in the UI.
@@ -40,7 +43,6 @@ Repository-level guidance for contributors and coding agents.
 
 - App code: `app/src/*`
 - Shared UI wrappers: `app/src/components/ui/*`
-- Router action URL helper: `app/src/lib/router/action-url.ts`
 - Theme/tokens/recipes: `app/src/theme/*`
 - Generated styles/types: `app/styled-system/*`
 - Local reusable agent skills: `.agents/skills/*`
@@ -191,7 +193,6 @@ Solid skill routing:
 - Build `FormData` in TypeScript only when an existing server action still expects it. Do not render hidden forms or call `requestSubmit()` as an action transport.
 - For new or substantially touched actions, prefer typed object inputs over `FormData` when Solid Router/server-action constraints allow it.
 - Keep action handlers stable and named, and keep server-only logic on the server.
-- Avoid `normalizeActionUrl(...)` in new UI code; it exists for legacy form-backed actions during migration.
 - Treat “button click does nothing” on an action flow as a likely client/action-state issue first. Verify the relevant `useAction(...)` call runs, pending state changes, and errors surface in UI/toasts.
 
 ## Color Palette Workflow
@@ -221,16 +222,14 @@ Solid skill routing:
 
 ## Jobs And Websockets
 
-- Websocket support is enabled in `app/app.config.ts` via `server.experimental.websocket`.
-- The websocket router for job traffic is registered in `app/app.config.ts` with:
-  - `handler: "./src/ws/jobs.ts"`
-  - `base: "/ws/jobs"`
+- `nitro({ features: { websocket: true }, routes: { "/ws/jobs": "./src/ws/jobs.ts" } })` in `app/vite.config.ts` turns on websockets and registers the job route.
+- Nitro serves websocket routes in their own bundle. `app/src/middleware.ts` does not run for them, and module state is not shared with the app. Check the session in the `upgrade` hook.
 - Keep websocket handlers under `app/src/ws/*`. Prefer a thin route entrypoint that owns transport concerns only.
 - For new job/event channels, define explicit message types in the handler or in a colocated shared module. Do not send ad-hoc untyped payloads.
 - On connect, send an initial state message so clients can hydrate without waiting for a later event.
 - If the client needs liveness checks or reconnect probing, prefer a simple typed ping/pong message over custom string parsing.
 - Track connected peers in-memory only for transient live updates. If durable job state is needed, store job records separately and have the websocket layer broadcast snapshots/updates from that source of truth.
-- Keep job creation and execution logic out of `app.config.ts`. `app.config.ts` should only enable websockets and register the router.
+- Keep job creation and execution logic out of `vite.config.ts`. It should only enable websockets and register the route.
 
 ## Job Creation Workflow
 

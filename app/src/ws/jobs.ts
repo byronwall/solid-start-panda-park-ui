@@ -1,4 +1,5 @@
-import { eventHandler } from "vinxi/http";
+import { defineWebSocketHandler } from "nitro";
+import type { WebSocketPeer as Peer } from "nitro/h3";
 
 type JobSocketServerMessage =
   | {
@@ -15,12 +16,6 @@ type JobSocketServerMessage =
 type JobSocketClientMessage = {
   type: "jobs:ping";
 };
-
-type Peer = Parameters<
-  NonNullable<
-    NonNullable<Parameters<typeof eventHandler>[0]["__websocket__"]>["open"]
-  >
->[0];
 
 const peers = new Set<Peer>();
 
@@ -47,29 +42,22 @@ const createStatusMessage = (
   serverTime: new Date().toISOString(),
 });
 
-export default eventHandler({
-  handler() {},
-  websocket: {
-    open(peer) {
-      peers.add(peer);
-      sendMessage(peer, createStatusMessage("jobs:init"));
-    },
-    message(peer, payload) {
-      const message = parseMessage(payload.text());
-      if (!message) return;
-
-      if (message.type === "jobs:ping") {
-        sendMessage(peer, createStatusMessage("jobs:pong"));
-      }
-    },
-    close(peer) {
-      peers.delete(peer);
-    },
-    error(peer, error) {
-      console.error("jobs-socket:error", {
-        id: peer.id,
-        error,
-      });
-    },
+// Nitro serves this route, so src/middleware.ts does not run for it. Check the
+// session in `upgrade` before you send anything private.
+export default defineWebSocketHandler({
+  open(peer) {
+    peers.add(peer);
+    sendMessage(peer, createStatusMessage("jobs:init"));
+  },
+  message(peer, payload) {
+    if (parseMessage(payload.text())) {
+      sendMessage(peer, createStatusMessage("jobs:pong"));
+    }
+  },
+  close(peer) {
+    peers.delete(peer);
+  },
+  error(peer, error) {
+    console.error("jobs-socket:error", { id: peer.id, error });
   },
 });

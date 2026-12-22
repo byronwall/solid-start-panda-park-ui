@@ -1,7 +1,7 @@
 {
   "name": "example-bare",
   "type": "module",
-  "packageManager": "pnpm@11.7.0",
+  "packageManager": "pnpm@11.9.0",
   "scripts": {
     "prepare": "NO_UPDATE_NOTIFIER=1 panda codegen",
     "dev": "pnpm prepare && node scripts/dev-server.mjs",
@@ -10,34 +10,34 @@
     "test": "vitest run",
     "type-check": "tsc --noEmit",
     "verify": "node scripts/verify.mjs",
-    "build": "vinxi build",
-    "start": "vinxi start",
+    "build": "pnpm panda && vite build",
+    "start": "node .output/server/index.mjs",
     "panda": "NO_UPDATE_NOTIFIER=1 panda codegen"
   },
   "dependencies": {
     "@ai-sdk/openai": "^2.0.24",
     "@ark-ui/solid": "^5.30.0",
     "@solidjs/meta": "^0.29.4",
-    "@solidjs/router": "^0.15.3",
-    "@solidjs/start": "^1.1.0",
+    "@solidjs/router": "^1.0.3",
+    "@solidjs/start": "^2.2.5",
     "ai": "^5.0.39",
     "lucide-solid": "^0.562.0",
     "mermaid": "^11.12.2",
+    "nitro": "3.0.261211-rc",
     "remark-gfm": "^4.0.1",
     "shiki": "^3.21.0",
-    "solid-js": "^1.9.5",
+    "solid-js": "^1.9.21",
     "solid-markdown": "^2.1.1",
-    "vinxi": "^0.5.7",
     "zod": "^4.1.5"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "devDependencies": {
     "@dword-design/eslint-plugin-import-alias": "^5.1.1",
     "@eslint/js": "^9.39.3",
     "@pandacss/dev": "^1.7.2",
-    "@types/node": "^20.11.26",
+    "@types/node": "^24.10.1",
     "@typescript-eslint/eslint-plugin": "^7.6.0",
     "@typescript-eslint/parser": "^7.6.0",
     "eslint": "^9.13.0",
@@ -46,9 +46,9 @@
     "eslint-plugin-solid": "^0.14.3",
     "eslint-plugin-unused-imports": "^4.1.4",
     "typescript": "^5.6.2",
-    "vite": "^6.2.2",
+    "vite": "^8.4.5",
     "vite-plugin-lucide-preprocess": "^1.4.6",
-    "vite-tsconfig-paths": "^6.0.3",
+    "vite-plugin-solid": "^2.11.17",
     "vitest": "^2.1.4"
   }
 }

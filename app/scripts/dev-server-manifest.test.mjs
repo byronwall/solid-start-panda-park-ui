@@ -33,7 +33,7 @@ describe("dev server manifest helpers", () => {
       updatedAt: "2026-01-01T00:00:01.000Z",
       repoRoot: "/repo",
       appRoot: "/repo/app",
-      command: { executable: "vinxi", args: ["dev"] },
+      command: { executable: "vite", args: ["dev"] },
       processDetails: { wrapperPid: 1, serverPid: 2 },
       environment: {},
       recentOutput: [],

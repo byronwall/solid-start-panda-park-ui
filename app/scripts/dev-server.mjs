@@ -24,9 +24,9 @@ const startedAt = new Date();
 const recentOutput = [];
 const executableSuffix = platform() === "win32" ? ".cmd" : "";
 const command = {
-  executable: resolve(appRoot, "node_modules", ".bin", `vinxi${executableSuffix}`),
+  executable: resolve(appRoot, "node_modules", ".bin", `vite${executableSuffix}`),
   args: ["dev"],
-  display: "vinxi dev",
+  display: "vite dev",
 };
 
 let child;
