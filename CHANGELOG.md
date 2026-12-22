@@ -20,6 +20,11 @@ This file records user-visible changes, important development workflow changes, 
 - A browser smoke test, `pnpm test:e2e`. It opens every page of the production build in light and dark mode and fails on any error. CI runs it.
 - A lint rule for resource reads outside `<Suspense>`, which unmount the page on each refetch.
 
+### Removed
+
+- 16 components that no derived app uses: breadcrumb, carousel, clipboard, color picker, date picker, fieldset, input addon, input group, number input, pagination, pin input, radio card group, radio group, rating group, slider and tags input. Add one back with `pnpm dlx @park-ui/cli add <name>`.
+- `app/AGENTS.MD`, which repeated the root guide with old paths, and five notes about past merges from other projects.
+
 ### Changed
 
 - The app runs on SolidStart 2, Vite 8 and Nitro 3 instead of vinxi. It needs Node 24. `app.config.ts` is now `vite.config.ts`.
