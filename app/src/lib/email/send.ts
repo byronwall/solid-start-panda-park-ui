@@ -102,8 +102,8 @@ export const sendMagicLinkEmail = async (
       relatedUserId: input.userId,
       relatedMagicLinkId: input.magicLinkId,
     });
-    // The caller sends devUrl to the browser. Outside a dev build that would sign
-    // anyone in as any address, so there the link is only in the server log.
+    // The caller sends devUrl to the browser, so it is set only in a dev build.
+    // A production build keeps the link in the server log.
     return {
       delivery: "console",
       devUrl: import.meta.env.DEV ? input.url : undefined,

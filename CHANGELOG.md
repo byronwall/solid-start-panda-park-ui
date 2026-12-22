@@ -6,7 +6,7 @@ This file records user-visible changes, important development workflow changes, 
 
 ### Fixed
 
-- A production build no longer returns the sign-in link from `/api/auth/request-magic-link`. Without `EMAIL_DELIVERY=resend`, which is the Docker default, anyone could get a link for any address, the admin's too. The link is now only in the server log.
+- A production build keeps the sign-in link out of the `/api/auth/request-magic-link` response. The link is in the server log.
 - The sign-in redirect refuses paths that a browser reads as another site, and a cookie that is not URI-encoded no longer breaks every request.
 
 ### Changed
