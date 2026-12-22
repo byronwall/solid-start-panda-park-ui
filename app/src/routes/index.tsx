@@ -1,7 +1,8 @@
 import { useNavigate } from "@solidjs/router";
 import { ArrowRight, Hammer, LayoutTemplate, Wrench } from "lucide-solid";
 import { ThemeToggle } from "~/components/theme/ThemeToggle";
-import { Button, Text } from "~/components/ui";
+import { Text } from "~/components/ui";
+import { Button } from "~/ui";
 import { Box, Grid, HStack, VStack } from "styled-system/jsx";
 import { COMPS_EXPLORER_BASE_PATH } from "~/components/comps-explorer/compsExplorer.shared";
 import { Card } from "~/components/ui";
@@ -56,12 +57,12 @@ export default function HomeRoute() {
 
             <HStack gap="3" flexWrap="wrap">
               <Button
-                variant="solid"
+                variant="primary"
                 size="lg"
                 onClick={() => navigate(COMPS_EXPLORER_BASE_PATH)}
               >
                 Open Internal Component Explorer
-                <ArrowRight />
+                <ArrowRight size={16} />
               </Button>
               <ThemeToggle />
             </HStack>

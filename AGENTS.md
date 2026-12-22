@@ -38,6 +38,7 @@ Repository-level guidance for contributors and coding agents.
 - Never pass computed floating-point or percentage geometry through Panda helper props such as `width`, `height`, `left`, `top`, `transform`, or grid/pattern props. Use inline `style` for runtime chart/layout geometry so values like `37.42%` are applied directly instead of relying on generated classes.
 - The theme is system, light or dark (`app/src/lib/app/theme-mode.ts`). A script in `entry-server.tsx` sets `.dark` on `<html>` before the first paint. Use tokens that exist in both modes, and check both.
 - `<html data-app-hydrated>` appears after hydration settles. Browser tests wait for it before they click.
+- For a button, icon button, text or clickable row, use `~/ui` first. Those parts take no `class`, `style` or style props: the parent sets margin, width and position. If no part fits, write a raw element. `sm` is 24 px there and 36 px in `~/components/ui`.
 - Colors for a state come from the role tokens in `app/src/ui/preset.ts` (`bg.hover`, `bg.selected`, `fg.danger`), not from a palette step.
 - Lists with columns use `RowList`. The list owns the columns; a row never sets its own.
 - Spread `noAutofill` on inputs that are not for sign-in or identity.
