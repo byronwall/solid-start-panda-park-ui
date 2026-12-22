@@ -47,6 +47,8 @@ Repository-level guidance for contributors and coding agents.
 - Shared UI wrappers: `app/src/components/ui/*`
 - Theme/tokens/recipes: `app/src/theme/*`
 - Generated styles/types: `app/styled-system/*`
+- Markdown, code highlighting and Mermaid: `app/src/components/markdown-renderer/` (usage: `docs/markdown-renderer-usage.md`)
+- Console log capture panel: `app/src/components/ui/console-log-capture/`
 - Local reusable agent skills: `.agents/skills/*`
 - Manual browser checklist: `docs/manual-browser-verification.md`
 
@@ -286,24 +288,18 @@ Each component file under `app/src/components/ui/*` also includes a colocated re
 - `Alert` (`./alert`): Composes status block with title/description/actions.
 - `Avatar` (`./avatar`): Composes image/fallback slots.
 - `Badge` (`./badge`): Uses recipe variants for status tags.
-- `Breadcrumb` (`./breadcrumb`): Composes `Root -> List -> Item -> Link/Current`.
 - `Button` (`./button`): Primary/secondary action wrapper.
 - `Card` (`./card`): Composes optional header/body/footer sections.
-- `Carousel` (`./carousel`): Composes track/content/items/controls.
 - `Checkbox` (`./checkbox`): Labeled binary form control composition.
-- `Clipboard` (`./clipboard`): Trigger + copied-state feedback composition.
 - `CloseButton` (`./close-button`): Standard dismiss icon action wrapper.
 - `Code` (`./code`): Inline/block code presentation recipe.
 - `Collapsible` (`./collapsible`): Composes `Root -> Trigger -> Content`.
-- `ColorPicker` (`./color-picker`): Trigger/panel/format controls.
 - `Combobox` (`./combobox`): Composes `Root -> Label -> Control -> Input -> Positioner -> Content -> Item`.
-- `DatePicker` (`./date-picker`): Field trigger + calendar panel.
 - `Dialog` (`./dialog`): Full dialog shell composition.
 - `Drawer` (`./drawer`): Side panel dialog variant.
 - `DisplayValue` (`./display-value`): Formatted value + empty fallback output.
 - `Editable` (`./editable`): Inline preview/input editing flow.
 - `Field` (`./field`): Label/helper/error wrapper around controls.
-- `Fieldset` (`./fieldset`): Groups related form controls semantically.
 - `FileUpload` (`./file-upload`): Drop/trigger/list upload composition.
 - `Group` (`./group`): Aligned action/input grouping wrapper.
 - `Heading` (`./heading`): Semantic heading recipe wrapper.
@@ -311,24 +307,15 @@ Each component file under `app/src/components/ui/*` also includes a colocated re
 - `Icon` (`./icon`): Tokenized icon sizing/color wrapper.
 - `IconButton` (`./icon-button`): Icon-only action button wrapper.
 - `Input` (`./input`): Base text entry control.
-- `InputAddon` (`./input-addon`): Leading/trailing static adornments.
-- `InputGroup` (`./input-group`): Input + addons/buttons grouped as one control.
 - `Kbd` (`./kbd`): Keyboard shortcut token renderer.
 - `Link` (`./link`): Styled navigation/action link recipe.
 - `Menu` (`./menu`): Trigger/positioner/content/item composition.
-- `NumberInput` (`./number-input`): Numeric control + stepper triggers.
-- `Pagination` (`./pagination`): Previous/next/item navigation composition.
-- `PinInput` (`./pin-input`): Segmented one-time-code input.
 - `Popover` (`./popover`): `Root -> Trigger/Anchor -> Positioner -> Content` composition.
 - `Progress` (`./progress`): Track/range/value composition.
-- `RadioCardGroup` (`./radio-card-group`): Rich-choice single-select cards.
-- `RadioGroup` (`./radio-group`): Labeled single-select radio composition.
-- `RatingGroup` (`./rating-group`): Icon rating control with labels.
 - `ScrollArea` (`./scroll-area`): Viewport + scrollbar/thumb composition.
 - `SegmentGroup` (`./segment-group`): Mutually exclusive segmented controls.
 - `Select` (`./select`): `Root -> Label -> Trigger -> Positioner -> Content -> Item`.
 - `Skeleton` (`./skeleton`): Loading placeholder recipe.
-- `Slider` (`./slider`): Track/range/thumb/marks composition.
 - `SimpleDialog` (`./simple-dialog`): High-level dialog wrapper.
 - `SimplePopover` (`./simple-popover`): High-level popover wrapper.
 - `SimpleSelect` (`./simple-select`): High-level select wrapper.
@@ -337,7 +324,6 @@ Each component file under `app/src/components/ui/*` also includes a colocated re
 - `Switch` (`./switch`): Binary toggle composition with label/support text patterns.
 - `Table` (`./table`): Semantic table slot composition.
 - `Tabs` (`./tabs`): `Root -> List -> Trigger -> Content` composition.
-- `TagsInput` (`./tags-input`): Tokenized multi-value input.
 - `Text` (`./text`): Body/caption/muted text recipe wrapper.
 - `Textarea` (`./textarea`): Multi-line text entry control.
 - `Toast` (`./toast`): Toaster + toast/action/close composition.

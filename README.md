@@ -71,7 +71,3 @@ Base Park-style wrappers are in `app/src/components/ui/*`, including reconciled 
 - `ConfirmDialog`
 - `ClearButton`
 - `WrapWhen`
-
-## Reconciliation Notes
-
-See `/docs/visual-notes-reconciliation-2026-02-15.md` for the full import list and rationale.
