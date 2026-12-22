@@ -5,6 +5,7 @@ import tsPlugin from "@typescript-eslint/eslint-plugin";
 import importPlugin from "eslint-plugin-import";
 import solid from "eslint-plugin-solid";
 import unusedImports from "eslint-plugin-unused-imports";
+import resourceReads from "./eslint-rules/resource-reads.mjs";
 import uiImports from "./eslint-rules/ui-imports.mjs";
 
 const solidTypeScriptRules = solid.configs["flat/typescript"].rules;
@@ -87,7 +88,9 @@ export default [
       "@dword-design/import-alias": withLegacyRuleContextPlugin(importAlias),
       "@typescript-eslint": tsPlugin,
       import: importPlugin,
-      local: uiImports,
+      local: {
+        rules: { ...uiImports.rules, "resource-read-latest": resourceReads },
+      },
       solid,
       "unused-imports": unusedImports,
     },
@@ -125,6 +128,7 @@ export default [
       ],
       "import/no-extraneous-dependencies": "warn",
       "local/no-ui-subpath-imports": "warn",
+      "local/resource-read-latest": "error",
       "@dword-design/import-alias/prefer-alias": [
         "warn",
         {

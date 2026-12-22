@@ -1,5 +1,6 @@
 import { useNavigate } from "@solidjs/router";
 import { ArrowRight, Hammer, LayoutTemplate, Wrench } from "lucide-solid";
+import { ThemeToggle } from "~/components/theme/ThemeToggle";
 import { Button, Text } from "~/components/ui";
 import { Box, Grid, HStack, VStack } from "styled-system/jsx";
 import { COMPS_EXPLORER_BASE_PATH } from "~/components/comps-explorer/compsExplorer.shared";
@@ -9,7 +10,7 @@ export default function HomeRoute() {
   const navigate = useNavigate();
 
   return (
-    <Box minH="dvh" bg="bg.canvas" color="fg.default">
+    <Box minH="dvh" bg="bg.default" color="fg.default">
       <Box maxW="6xl" mx="auto" px={{ base: "5", md: "8" }} py={{ base: "10", md: "14" }}>
         <VStack alignItems="stretch" gap={{ base: "8", md: "10" }}>
           <VStack alignItems="start" gap="4" maxW="3xl">
@@ -62,6 +63,7 @@ export default function HomeRoute() {
                 Open Internal Component Explorer
                 <ArrowRight />
               </Button>
+              <ThemeToggle />
             </HStack>
           </VStack>
 

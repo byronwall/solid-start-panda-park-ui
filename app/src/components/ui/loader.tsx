@@ -48,7 +48,10 @@ export const Loader = (props: LoaderProps) => {
     <Switch
       fallback={
         <Span display="contents" {...rest}>
-          {local.children}
+          <AbsoluteCenter display="inline-flex">{spinner()}</AbsoluteCenter>
+          <Span visibility="hidden" display="contents">
+            {local.children}
+          </Span>
         </Span>
       }
     >
@@ -58,14 +61,6 @@ export const Loader = (props: LoaderProps) => {
           {spinnerPlacement() === "start" && spinner()}
           {local.text}
           {spinnerPlacement() === "end" && spinner()}
-        </Span>
-      </Match>
-      <Match when={local.spinner !== undefined}>
-        <Span display="contents" {...rest}>
-          <AbsoluteCenter display="inline-flex">{spinner()}</AbsoluteCenter>
-          <Span visibility="hidden" display="contents">
-            {local.children}
-          </Span>
         </Span>
       </Match>
     </Switch>
