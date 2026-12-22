@@ -57,7 +57,6 @@ export default [
     ignores: [
       "dist/**",
       ".output/**",
-      ".vinxi/**",
       "styled-system/**",
       "app.config.timestamp_*.js",
       "node_modules/**",

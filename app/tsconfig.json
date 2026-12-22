@@ -10,7 +10,7 @@
     "allowJs": true,
     "strict": true,
     "noEmit": true,
-    "types": ["vite/client", "@solidjs/start/env", "vinxi/types/client"],
+    "types": ["vite/client", "@solidjs/start/env"],
     "skipLibCheck": true,
     "isolatedModules": true,
     "paths": {
@@ -19,6 +19,6 @@
     },
     "baseUrl": "."
   },
-  "include": ["src", "styled-system", "panda.config.ts"],
+  "include": ["src", "styled-system", "panda.config.ts", "vite.config.ts"],
   "exclude": ["node_modules"]
 }

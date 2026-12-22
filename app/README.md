@@ -4,8 +4,8 @@ SolidStart app with Park UI wrappers and Panda CSS.
 
 ## Prerequisites
 
-- Node `>=22`
-- pnpm `11.7.0`
+- Node `>=24`
+- pnpm `11.9.0`
 
 ## Commands
 

@@ -38,7 +38,6 @@ Run inside `app/`:
 
 - App entry: `app/src/app.tsx`
 - Shared UI wrappers: `app/src/components/ui/`
-- Router action URL helper: `app/src/lib/router/action-url.ts`
 - Theme + recipes: `app/src/theme/`
 - Panda config: `app/panda.config.ts`
 
@@ -76,7 +75,6 @@ Run inside `app/`:
 
 - For UI-triggered writes, prefer real `<form method="post">` submissions wired to server actions over imperative action calls.
 - Define form-backed action handlers to accept `FormData` and give the action a stable name.
-- Normalize action URLs with `normalizeActionUrl(...)` from `app/src/lib/router/action-url.ts` before passing them to `action=`.
 - Use `useSubmission()` or `useSubmissions()` to drive pending/result/error UI for form-backed actions.
 - After handling a successful `submission.result`, call `submission.clear()` so UI does not replay stale success state.
 - Treat “button click does nothing” on an action flow as a likely transport issue first. Verify the browser is not posting to `http://_server/`.
