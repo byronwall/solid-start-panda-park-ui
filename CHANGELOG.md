@@ -4,6 +4,11 @@ This file records user-visible changes, important development workflow changes, 
 
 ## Unreleased
 
+### Fixed
+
+- A production build no longer returns the sign-in link from `/api/auth/request-magic-link`. Without `EMAIL_DELIVERY=resend`, which is the Docker default, anyone could get a link for any address, the admin's too. The link is now only in the server log.
+- The sign-in redirect refuses paths that a browser reads as another site, and a cookie that is not URI-encoded no longer breaks every request.
+
 ### Changed
 
 - The app runs on SolidStart 2, Vite 8 and Nitro 3 instead of vinxi. It needs Node 24. `app.config.ts` is now `vite.config.ts`.
