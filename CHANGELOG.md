@@ -11,6 +11,7 @@ This file records user-visible changes, important development workflow changes, 
 - `<Button loading>` shows a spinner. Before, the label disappeared and nothing replaced it.
 - The home page and the error overlay have a background. They used a `canvas` token that does not exist.
 - A failed chunk load or a ResizeObserver loop notice no longer opens the error overlay.
+- Data that loads inside a dialog, drawer, menu, popover or hover card no longer blanks the page behind it.
 - The sign-in redirect refuses paths that a browser reads as another site, and a cookie that is not URI-encoded no longer breaks every request.
 
 ### Added
@@ -19,6 +20,9 @@ This file records user-visible changes, important development workflow changes, 
 - A default page title and a `data-app-hydrated` marker for browser tests.
 - A browser smoke test, `pnpm test:e2e`. It opens every page of the production build in light and dark mode and fails on any error. CI runs it.
 - A lint rule for resource reads outside `<Suspense>`, which unmount the page on each refetch.
+
+- Tokens named by role in `app/src/ui/preset.ts`: `bg.hover`, `bg.selected`, `fg.danger`, `border.emphasized` and others.
+- `RowList`, whose rows share one set of columns, and `noAutofill`, which keeps password managers out of ordinary inputs.
 
 ### Removed
 

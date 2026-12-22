@@ -17,8 +17,12 @@ import { globalCss } from "./src/theme/global-css";
 import { conditions } from "./src/theme/conditions";
 import { slotRecipes, recipes } from "./src/theme/recipes";
 import { defineConfig } from "@pandacss/dev";
+import { uiPreset } from "./src/ui/preset";
 
 export default defineConfig({
+  // Naming a preset drops the default one, so list both.
+  presets: ["@pandacss/preset-panda", uiPreset],
+
   // Whether to use css reset
   preflight: true,
 
@@ -106,10 +110,8 @@ export default defineConfig({
           },
 
           border: {
-            value: {
-              _light: "{colors.gray.4}",
-              _dark: "{colors.gray.4}",
-            },
+            DEFAULT: { value: "{colors.gray.4}" },
+            emphasized: { value: "{colors.gray.6}" },
           },
 
           error: {

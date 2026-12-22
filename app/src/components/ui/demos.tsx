@@ -27,6 +27,7 @@ import { LinkDemo } from "./link";
 import { MenuDemo } from "./menu";
 import { PopoverDemo } from "./popover";
 import { ProgressDemo } from "./progress";
+import { RowListDemo } from "./row-list";
 import { ScrollAreaDemo } from "./scroll-area";
 import { SegmentGroupDemo } from "./segment-group";
 import { SelectDemo } from "./select";
@@ -84,6 +85,7 @@ export const DEMO_COMPONENTS: Partial<
   menu: MenuDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,
+  rowList: RowListDemo,
   scrollArea: ScrollAreaDemo,
   segmentGroup: SegmentGroupDemo,
   select: SelectDemo,
